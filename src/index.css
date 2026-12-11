@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-alabaster: #FCFAF7;
+  --color-limestone: #F3EFE7;
+  --color-navy-950: #06101E;
+  --color-navy-900: #0B192C;
+  --color-navy-800: #13263E;
+  --color-brass-700: #92400E;
+  --color-brass-600: #B45309;
+  --color-brass-500: #D49B35;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FCFAF7;
+    color: #0B192C;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@layer utilities {
+  .gloss-card {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F4 100%);
+    box-shadow:
+      0 1px 2px rgba(6, 16, 30, 0.04),
+      0 18px 40px -20px rgba(6, 16, 30, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .gloss-dark {
+    background: linear-gradient(160deg, #12253F 0%, #091526 55%, #06101E 100%);
+    box-shadow:
+      0 24px 60px -20px rgba(6, 16, 30, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .gloss-brass-btn {
+    background: linear-gradient(180deg, #C77C1B 0%, #9E4F0D 100%);
+    box-shadow:
+      0 8px 20px -6px rgba(180, 83, 9, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .gloss-navy-btn {
+    background: linear-gradient(180deg, #132844 0%, #09172A 100%);
+    box-shadow:
+      0 10px 24px -8px rgba(6, 16, 30, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

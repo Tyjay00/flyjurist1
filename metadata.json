@@ -1,0 +1,6 @@
+{
+  "name": "Flying Jurist",
+  "description": "South African aviation law consultancy, commercial flight solutions, and editorial platform advancing African airspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
