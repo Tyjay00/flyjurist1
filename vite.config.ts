@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: process.env.GITHUB_ACTIONS === 'true' ? '/flyjurist1/' : '/',
     plugins: [
       react(),
       tailwindcss(),
