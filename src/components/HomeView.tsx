@@ -1,15 +1,16 @@
-import React, { useState } from 'react';
-import { ArrowRight, ArrowUpRight, BookOpen, Calendar, Scale } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, ExternalLink, Scale, Users } from 'lucide-react';
 import {
   ActiveView,
   BriefingArticle,
   ServiceTrack,
 } from '../types/content';
 import {
-  BRIEFING_ARTICLES,
+  BLOG_ARTICLES,
   CONTACT_DETAILS,
+  EXTERNAL_LINKS,
+  EXTERNAL_PORTALS,
   FIRM_OVERVIEW,
-  INDUSTRY_PLATFORMS,
   SERVICE_PILLARS,
   SITE_ASSETS,
   TEAM_MEMBERS,
@@ -25,7 +26,7 @@ interface HomeViewProps {
 const HERO_SLIDES = [
   {
     src: SITE_ASSETS.heroWidebody,
-    alt: 'Widebody commercial aircraft on apron at golden sunset',
+    alt: 'Commercial widebody aircraft with South African flag tail livery on the airport apron at sunset',
     caption: 'Continental Commercial Airspace & Fleet Advisory',
   },
   {
@@ -45,26 +46,42 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onOpenArticle,
   onOpenConsultation,
 }) => {
-  const [heroIdx, setHeroIdx] = useState(0);
+  const [slideTick, setSlideTick] = useState(0);
+  const heroIdx = slideTick % HERO_SLIDES.length;
   const currentSlide = HERO_SLIDES[heroIdx];
-  const leadBriefing = BRIEFING_ARTICLES[0];
-  const secondaryBriefings = BRIEFING_ARTICLES.slice(1, 3);
-  const archiveBriefings = BRIEFING_ARTICLES.slice(3, 6);
+  const leadPost = BLOG_ARTICLES[0];
+  const secondaryPosts = BLOG_ARTICLES.slice(1, 3);
+  const archivePosts = BLOG_ARTICLES.slice(3, 7);
   const ceo = TEAM_MEMBERS[0];
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const timer = window.setInterval(() => {
+      setSlideTick((prev) => prev + 1);
+    }, 4000);
+
+    return () => window.clearInterval(timer);
+  }, []);
 
   return (
     <div>
       {/* 1. Prominent Full-Bleed Glossy Cinematic Hero */}
       <section className="relative bg-[#06101E] text-[#FAF9F6] overflow-hidden border-b border-white/10">
-        {/* Prominent Full-Width Photography Backdrop */}
         <div className="relative min-h-[560px] lg:min-h-[650px] flex items-center">
-          <img
-            src={currentSlide.src}
-            alt={currentSlide.alt}
-            referrerPolicy="no-referrer"
-            className="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500"
-          />
-          {/* Measured Multi-Stop Luxury Navy Scrim for AA Contrast & Specular Depth */}
+          {HERO_SLIDES.map((slide, idx) => (
+            <img
+              key={slide.caption}
+              src={slide.src}
+              alt={slide.alt}
+              referrerPolicy="no-referrer"
+              aria-hidden={heroIdx !== idx}
+              className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-1000 ease-out ${
+                heroIdx === idx ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.03]'
+              }`}
+            />
+          ))}
           <div
             className="absolute inset-0 bg-gradient-to-r from-[#06101E]/95 via-[#06101E]/80 to-[#06101E]/35"
             aria-hidden="true"
@@ -107,38 +124,19 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
                 <button
                   type="button"
-                  onClick={() => onNavigate('platforms')}
+                  onClick={() => onNavigate('team')}
                   className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-medium text-white bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/20 rounded-md transition-colors cursor-pointer"
                 >
-                  <span>Industry Platforms</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <Users className="w-4 h-4" />
+                  <span>Leadership & Team</span>
                 </button>
               </div>
             </div>
 
-            {/* Clean Scene Switcher Bar (allows inspecting the prominent visual frames) */}
-            <div className="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="mt-12 pt-6 border-t border-white/15 flex items-center justify-between gap-4">
               <p className="text-xs font-serif italic text-[#CBD5E1]">
                 {currentSlide.caption} · {CONTACT_DETAILS.city}
               </p>
-              <div className="flex items-center gap-2" role="tablist" aria-label="Hero Visual Scenes">
-                {HERO_SLIDES.map((slide, idx) => (
-                  <button
-                    key={slide.caption}
-                    type="button"
-                    role="tab"
-                    aria-selected={heroIdx === idx}
-                    onClick={() => setHeroIdx(idx)}
-                    className={`px-3 py-1.5 text-xs font-mono rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      heroIdx === idx
-                        ? 'bg-white text-[#06101E] font-semibold'
-                        : 'bg-white/10 text-[#CBD5E1] hover:bg-white/20'
-                    }`}
-                  >
-                    0{idx + 1}
-                  </button>
-                ))}
-              </div>
             </div>
           </div>
         </div>
@@ -273,152 +271,187 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 4. Industry Platforms (Glossy Obsidian Navy Showcase) */}
+      {/* 4. Foundation, Indaba & Publication Portals (Direct External Site Redirects) */}
       <section className="bg-[#06101E] text-[#FAF9F6] py-16 lg:py-22 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-white/15">
             <div className="max-w-2xl">
               <p className="text-xs font-mono tracking-[0.2em] uppercase text-[#D49B35]">
-                Industry Platforms
+                Foundation, Dialogue & Publishing
               </p>
               <h2 className="mt-2 font-serif text-3xl lg:text-4xl font-semibold text-white">
-                Convening leadership, advocacy, and continental scholarship.
+                Aviation Indaba, Lenono Foundation & Continental Publishing.
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('platforms')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/20 text-white rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Calendar className="w-4 h-4 text-[#D49B35]" />
-              <span>Explore All Industry Platforms</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={EXTERNAL_LINKS.lenonoFoundation}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/20 text-white rounded-md transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>Lenono Foundation</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#D49B35]" />
+              </a>
+              <a
+                href={EXTERNAL_LINKS.aviationIndaba}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/20 text-white rounded-md transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>Aviation Indaba</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#D49B35]" />
+              </a>
+            </div>
           </div>
 
           <div className="pt-10 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-            {INDUSTRY_PLATFORMS.map((platform) => (
-              <article
-                key={platform.id}
-                className="group gloss-dark border border-white/15 rounded-xl overflow-hidden flex flex-col justify-between"
-              >
-                <div>
-                  <div className="overflow-hidden border-b border-white/10">
-                    <EditorialImage
-                      src={platform.image}
-                      alt={platform.imageAlt}
-                      aspectClass="aspect-[16/10]"
-                      objectPosition={platform.objectPosition || 'center'}
-                      className="group-hover:scale-[1.02] transition-transform duration-500"
-                      fallbackTitle={platform.title}
-                    />
-                  </div>
-                  <div className="p-6 sm:p-7 space-y-3">
-                    <p className="font-mono text-xs uppercase tracking-wider text-[#D49B35]">
-                      {platform.index}. {platform.subtitle}
-                    </p>
-                    <h3 className="font-serif text-xl sm:text-2xl font-semibold text-white leading-snug">
-                      {platform.title}
-                    </h3>
-                    <p className="text-sm text-[#CBD5E1] leading-relaxed line-clamp-4">
-                      {platform.description}
-                    </p>
-                  </div>
-                </div>
-                <div className="px-6 sm:px-7 py-4 border-t border-white/10 flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(platform.targetView || 'platforms')}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-[#D49B35] transition-colors cursor-pointer"
-                  >
-                    <span>
-                      {platform.targetView === 'magazine' ? 'Explore Issue 001' : 'View Platform'}
-                    </span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                  {platform.id === 'magazine-platform' && (
+            {EXTERNAL_PORTALS.map((portal) => {
+              const portalSlides = portal.images;
+              const portalSlideIdx = portalSlides ? slideTick % portalSlides.length : 0;
+              return (
+                <article
+                  key={portal.id}
+                  className="group gloss-dark border border-white/15 rounded-xl overflow-hidden flex flex-col justify-between"
+                >
+                  <div>
                     <a
-                      href="https://futureofaviationafrica.com/"
+                      href={portal.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-mono text-[#D49B35] hover:underline"
+                      className="block overflow-hidden border-b border-white/10"
                     >
-                      <span>futureofaviationafrica.com</span>
-                      <BookOpen className="w-3.5 h-3.5" />
+                      {portalSlides && portalSlides.length > 1 ? (
+                        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0E1E35]">
+                          {portalSlides.map((slide, idx) => (
+                            <img
+                              key={slide.alt}
+                              src={slide.src}
+                              alt={slide.alt}
+                              referrerPolicy="no-referrer"
+                              aria-hidden={portalSlideIdx !== idx}
+                              className={`absolute inset-0 w-full h-full object-cover ${
+                                slide.objectPosition === 'top' ? 'object-top' : 'object-center'
+                              } transition-all duration-1000 ease-out group-hover:scale-[1.02] ${
+                                portalSlideIdx === idx ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.03]'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                      ) : (
+                        <EditorialImage
+                          src={portal.image}
+                          alt={portal.imageAlt}
+                          aspectClass="aspect-[16/10]"
+                          objectPosition={portal.objectPosition || 'center'}
+                          className="group-hover:scale-[1.02] transition-transform duration-500"
+                          fallbackTitle={portal.title}
+                        />
+                      )}
                     </a>
-                  )}
-                </div>
-              </article>
-            ))}
+                    <div className="p-6 sm:p-7 space-y-3">
+                      <p className="font-mono text-xs uppercase tracking-wider text-[#D49B35]">
+                        {portal.index}. {portal.subtitle}
+                      </p>
+                      <h3 className="font-serif text-xl sm:text-2xl font-semibold text-white leading-snug">
+                        <a
+                          href={portal.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-[#D49B35] transition-colors"
+                        >
+                          {portal.title}
+                        </a>
+                      </h3>
+                      <p className="text-sm text-[#CBD5E1] leading-relaxed line-clamp-4">
+                        {portal.description}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="px-6 sm:px-7 py-4 border-t border-white/10 flex items-center justify-between gap-3">
+                    <a
+                      href={portal.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-[#D49B35] transition-colors"
+                    >
+                      <span>{portal.ctaLabel}</span>
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 5. Data & Intelligence: Flying Jurist Blog & Country Correspondents */}
+      {/* 5. Flying Jurist Blog: All Aviation Law & Policy Articles */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-22">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#E4DFD5]">
           <div>
             <p className="text-xs font-medium tracking-widest uppercase text-[#92400E]">
-              Data & Intelligence · Flying Jurist Blog
+              Flying Jurist Blog · Complete Coverage
             </p>
             <h2 className="mt-2 font-serif text-3xl lg:text-4xl font-semibold tracking-tight text-[#0B192C]">
-              Latest Briefings & Continental Correspondents
+              Latest Blog Articles & Continental Perspectives
             </h2>
           </div>
           <button
             type="button"
-            onClick={() => onNavigate('insights')}
+            onClick={() => onNavigate('blog')}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B192C] hover:text-[#92400E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <span>Search full briefing archive</span>
+            <span>Browse all {BLOG_ARTICLES.length} blog articles</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
         <div className="pt-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Tier 1: Lead Story */}
+          {/* Tier 1: Lead Blog Post */}
           <article className="lg:col-span-6 gloss-card border border-[#E4DFD5] rounded-xl overflow-hidden flex flex-col justify-between">
             <div>
-              {leadBriefing.image && (
+              {leadPost.image && (
                 <EditorialImage
-                  src={leadBriefing.image}
-                  alt={leadBriefing.imageAlt || leadBriefing.title}
+                  src={leadPost.image}
+                  alt={leadPost.imageAlt || leadPost.title}
                   aspectClass="aspect-[16/10]"
-                  objectPosition={leadBriefing.objectPosition || 'center'}
-                  fallbackTitle={leadBriefing.title}
+                  objectPosition={leadPost.objectPosition || 'center'}
+                  fallbackTitle={leadPost.title}
                 />
               )}
               <div className="p-6 sm:p-8">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#475569] mb-3">
-                  <span className="font-semibold text-[#92400E]">{leadBriefing.category}</span>
+                  <span className="font-semibold text-[#92400E]">{leadPost.category}</span>
                   <span aria-hidden="true">·</span>
-                  <span>{leadBriefing.publishedDate}</span>
+                  <span>{leadPost.publishedDate}</span>
                   <span aria-hidden="true">·</span>
-                  <span>{leadBriefing.readTime}</span>
+                  <span>{leadPost.readTime}</span>
                 </div>
                 <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0B192C] leading-snug">
                   <button
                     type="button"
-                    onClick={() => onOpenArticle(leadBriefing)}
+                    onClick={() => onOpenArticle(leadPost)}
                     className="text-left hover:text-[#92400E] transition-colors cursor-pointer"
                   >
-                    {leadBriefing.title}
+                    {leadPost.title}
                   </button>
                 </h3>
                 <p className="mt-3 text-base text-[#334155] leading-relaxed">
-                  {leadBriefing.deck}
+                  {leadPost.deck}
                 </p>
               </div>
             </div>
             <div className="px-6 sm:px-8 py-4 border-t border-[#E4DFD5] bg-white/70 flex items-center justify-between gap-4">
               <span className="text-xs font-medium text-[#0B192C]">
-                By {leadBriefing.author}
+                By {leadPost.author}
               </span>
               <button
                 type="button"
-                onClick={() => onOpenArticle(leadBriefing)}
+                onClick={() => onOpenArticle(leadPost)}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B192C] hover:text-[#92400E] transition-colors cursor-pointer"
               >
-                <span>Read Briefing</span>
+                <span>Read Article</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -427,7 +460,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           {/* Tier 2 & 3 */}
           <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
             <div className="space-y-6">
-              {secondaryBriefings.map((article) => (
+              {secondaryPosts.map((article) => (
                 <article
                   key={article.id}
                   className="gloss-card border border-[#E4DFD5] rounded-xl p-5 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center"
@@ -467,7 +500,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         onClick={() => onOpenArticle(article)}
                         className="font-semibold text-[#0B192C] hover:text-[#92400E] transition-colors cursor-pointer"
                       >
-                        Open Briefing →
+                        Read Article →
                       </button>
                     </div>
                   </div>
@@ -476,22 +509,31 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
 
             <div className="bg-[#F3EFE7] border border-[#E4DFD5] rounded-xl p-5 space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
-                Additional Treaty, Infrastructure & Moot Briefs
-              </p>
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
+                  Recent Blog Dispatches
+                </p>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('blog')}
+                  className="text-xs font-semibold text-[#92400E] hover:text-[#0B192C] cursor-pointer"
+                >
+                  View all {BLOG_ARTICLES.length} →
+                </button>
+              </div>
               <div className="divide-y divide-[#E4DFD5]">
-                {archiveBriefings.map((brief) => (
+                {archivePosts.map((post) => (
                   <button
-                    key={brief.id}
+                    key={post.id}
                     type="button"
-                    onClick={() => onOpenArticle(brief)}
+                    onClick={() => onOpenArticle(post)}
                     className="w-full py-2.5 text-left flex items-baseline justify-between gap-4 group cursor-pointer"
                   >
                     <span className="text-sm font-medium text-[#0B192C] group-hover:text-[#92400E] transition-colors">
-                      {brief.title}
+                      {post.title}
                     </span>
                     <span className="text-xs text-[#475569] whitespace-nowrap shrink-0">
-                      {brief.readTime}
+                      {post.readTime}
                     </span>
                   </button>
                 ))}
@@ -501,7 +543,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 6. Leadership & Institutional Mandate Preview */}
+      {/* 6. Leadership & Team Profiles Preview */}
       <section className="bg-[#F3EFE7]/70 border-t border-[#E4DFD5] py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-4 rounded-xl overflow-hidden border border-[#E4DFD5] gloss-card p-2">
@@ -535,7 +577,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
             <div className="pt-4 border-t border-[#E4DFD5] grid grid-cols-1 sm:grid-cols-3 gap-5">
               {TEAM_MEMBERS.slice(1).map((member) => (
-                <div key={member.id} className="flex items-center gap-3">
+                <button
+                  key={member.id}
+                  type="button"
+                  onClick={() => onNavigate('team')}
+                  className="flex items-center gap-3 text-left group cursor-pointer"
+                >
                   {member.portrait && (
                     <div className="w-12 h-12 rounded-lg overflow-hidden border border-[#E4DFD5] shrink-0">
                       <EditorialImage
@@ -548,30 +595,31 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     </div>
                   )}
                   <div className="min-w-0">
-                    <p className="font-serif text-sm font-semibold text-[#0B192C] truncate">
+                    <p className="font-serif text-sm font-semibold text-[#0B192C] group-hover:text-[#92400E] transition-colors truncate">
                       {member.name}
                     </p>
                     <p className="text-xs font-medium text-[#92400E] truncate">{member.role}</p>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <button
                 type="button"
-                onClick={() => onNavigate('about')}
+                onClick={() => onNavigate('team')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#FAF9F6] gloss-navy-btn hover:brightness-110 rounded-md transition-all cursor-pointer"
               >
-                <Scale className="w-4 h-4" />
-                <span>About Us, Vision & Mission</span>
+                <Users className="w-4 h-4" />
+                <span>Team Details & Profiles</span>
               </button>
               <button
                 type="button"
-                onClick={() => onOpenConsultation('Executive & Regulatory Advisory')}
-                className="text-sm font-semibold text-[#92400E] hover:text-[#0B192C] transition-colors cursor-pointer"
+                onClick={() => onNavigate('about')}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B192C] hover:text-[#92400E] transition-colors cursor-pointer"
               >
-                Schedule Advisory Briefing →
+                <Scale className="w-4 h-4" />
+                <span>About, Vision & Mission</span>
               </button>
             </div>
           </div>

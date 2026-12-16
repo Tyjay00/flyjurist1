@@ -1,13 +1,11 @@
 import React from 'react';
-import { ChevronRight, Clock, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, ChevronRight, Clock, ExternalLink, Mail, MapPin, Users } from 'lucide-react';
 import { ActiveView } from '../types/content';
 import {
-  BOARD_OF_ADVISORS,
   CONTACT_DETAILS,
+  EXTERNAL_LINKS,
   FIRM_OVERVIEW,
-  TEAM_MEMBERS,
 } from '../data/flyingJuristData';
-import { EditorialImage } from './EditorialImage';
 
 interface AboutViewProps {
   onNavigate: (view: ActiveView) => void;
@@ -29,7 +27,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
           Home
         </button>
         <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-[#0B192C] font-medium">About Us & Leadership</span>
+        <span className="text-[#0B192C] font-medium">About Us</span>
       </nav>
 
       {/* About Us Lead */}
@@ -44,6 +42,18 @@ export const AboutView: React.FC<AboutViewProps> = ({
           <p className="text-sm font-medium text-[#475569]">
             {CONTACT_DETAILS.company} · {CONTACT_DETAILS.city}
           </p>
+
+          <div className="pt-2 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigate('team')}
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold gloss-navy-btn hover:brightness-110 text-white rounded-md transition-all cursor-pointer"
+            >
+              <Users className="w-4 h-4" />
+              <span>View Team Details & Profiles</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         <div className="lg:col-span-7 space-y-5 text-base text-[#334155] leading-relaxed">
@@ -80,97 +90,29 @@ export const AboutView: React.FC<AboutViewProps> = ({
         </article>
       </section>
 
-      {/* Our Commitment to Africa */}
+      {/* Our Commitment to Africa & Foundation Partnership */}
       <section className="py-12 border-b border-[#E4DFD5]">
         <div className="bg-[#F3EFE7] border border-[#E4DFD5] rounded-xl p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-4 space-y-2">
+          <div className="lg:col-span-4 space-y-3">
             <p className="text-xs font-medium tracking-widest uppercase text-[#92400E]">
               Continental Mandate
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0B192C]">
               Our Commitment to Africa
             </h2>
+            <a
+              href={EXTERNAL_LINKS.lenonoFoundation}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#92400E] hover:text-[#0B192C] pt-1"
+            >
+              <span>Partner: Lenono Foundation</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
           <div className="lg:col-span-8 space-y-4 text-base text-[#334155] leading-relaxed">
             {FIRM_OVERVIEW.commitmentToAfrica.map((para, idx) => (
               <p key={idx}>{para}</p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Leadership Roster (All 4 Authentic Portraits) */}
-      <section className="py-12 space-y-10 border-b border-[#E4DFD5]">
-        <div>
-          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0B192C]">
-            Leadership & Multidisciplinary Team
-          </h2>
-          <p className="mt-2 text-sm text-[#475569]">
-            Commercial pilots, flight instructors, aviation strategists, investigative scientists,
-            and air law specialists.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {TEAM_MEMBERS.map((member) => (
-            <article
-              key={member.id}
-              className="gloss-card border border-[#E4DFD5] rounded-xl p-6 sm:p-8 flex flex-col justify-between gap-6"
-            >
-              <div className="flex flex-col sm:flex-row gap-6 items-start">
-                {member.portrait && (
-                  <div className="w-32 h-36 sm:w-36 sm:h-44 rounded-lg overflow-hidden border border-[#E4DFD5] shrink-0">
-                    <EditorialImage
-                      src={member.portrait}
-                      alt={member.portraitAlt || member.name}
-                      aspectClass="w-full h-full"
-                      objectPosition="top"
-                      fallbackTitle={member.name}
-                      priority={member.id === 'prof-angelo-dube'}
-                    />
-                  </div>
-                )}
-                <div className="space-y-2">
-                  <p className="font-mono text-xs font-medium text-[#92400E] uppercase tracking-wider">
-                    {member.role}
-                  </p>
-                  <h3 className="font-serif text-2xl font-semibold text-[#0B192C]">
-                    {member.name}
-                  </h3>
-                  <p className="text-xs font-medium text-[#475569]">{member.credentials}</p>
-                </div>
-              </div>
-
-              <p className="text-sm text-[#334155] leading-relaxed">{member.bio}</p>
-
-              <ul className="pt-4 border-t border-[#E4DFD5] space-y-1.5 text-xs text-[#334155]">
-                {member.focusAreas.map((area) => (
-                  <li key={area} className="flex items-center gap-2">
-                    <span className="font-mono text-[#92400E]">—</span>
-                    <span>{area}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-
-        {/* Board of Expert Advisors */}
-        <div className="pt-4">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#475569] mb-4">
-            Board of Expert Advisors
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {BOARD_OF_ADVISORS.map((advisor) => (
-              <div
-                key={advisor.name}
-                className="p-4 gloss-card border border-[#E4DFD5] rounded-lg"
-              >
-                <p className="font-serif text-base font-semibold text-[#0B192C]">
-                  {advisor.name}
-                </p>
-                <p className="mt-1 text-xs text-[#475569]">{advisor.title}</p>
-              </div>
             ))}
           </div>
         </div>
@@ -203,7 +145,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
               </a>
             </p>
             <p>
-              Platforms:{' '}
+              Secretariat:{' '}
               <a href={`mailto:${CONTACT_DETAILS.indabaEmail}`} className="underline">
                 {CONTACT_DETAILS.indabaEmail}
               </a>

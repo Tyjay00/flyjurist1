@@ -1,6 +1,7 @@
 import React from 'react';
+import { ExternalLink } from 'lucide-react';
 import { ActiveView, ServiceTrack } from '../types/content';
-import { CONTACT_DETAILS, FIRM_OVERVIEW, SITE_ASSETS } from '../data/flyingJuristData';
+import { CONTACT_DETAILS, EXTERNAL_LINKS, FIRM_OVERVIEW, SITE_ASSETS } from '../data/flyingJuristData';
 
 interface FooterProps {
   onNavigate: (view: ActiveView, serviceTrack?: ServiceTrack) => void;
@@ -84,43 +85,58 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }
             </ul>
           </div>
 
-          {/* Industry Platforms */}
+          {/* Ecosystem, Foundations & Editorial */}
           <div className="md:col-span-2 space-y-3">
             <h3 className="text-xs font-semibold tracking-wider uppercase text-[#D49B35]">
-              Industry Platforms
+              Ecosystem & Practice
             </h3>
             <ul className="space-y-2.5 text-sm text-[#CBD5E1]">
               <li>
+                <a
+                  href={EXTERNAL_LINKS.aviationIndaba}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                >
+                  <span>Aviation Indaba</span>
+                  <ExternalLink className="w-3 h-3 opacity-60" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={EXTERNAL_LINKS.lenonoFoundation}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                >
+                  <span>Lenono Foundation</span>
+                  <ExternalLink className="w-3 h-3 opacity-60" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={EXTERNAL_LINKS.magazine}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                >
+                  <span>Magazine Site</span>
+                  <ExternalLink className="w-3 h-3 opacity-60" />
+                </a>
+              </li>
+              <li>
                 <button
                   type="button"
-                  onClick={() => onNavigate('platforms')}
+                  onClick={() => onNavigate('team')}
                   className="hover:text-white transition-colors cursor-pointer text-left"
                 >
-                  Aviation Indaba
+                  Team & Profiles
                 </button>
               </li>
               <li>
                 <button
                   type="button"
-                  onClick={() => onNavigate('platforms')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Aviation Law Moot Court
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('magazine')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Future of Aviation Magazine
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('insights')}
+                  onClick={() => onNavigate('blog')}
                   className="hover:text-white transition-colors cursor-pointer text-left"
                 >
                   Flying Jurist Blog
@@ -145,7 +161,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }
             </h3>
             <div className="space-y-2 text-sm text-[#CBD5E1]">
               <p>
-                Advisory & Subscriptions:{' '}
+                Advisory & General:{' '}
                 <a
                   href={`mailto:${CONTACT_DETAILS.generalEmail}`}
                   className="text-white underline decoration-white/30 hover:decoration-[#D49B35] transition-colors"
@@ -154,7 +170,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }
                 </a>
               </p>
               <p>
-                Platforms & Media Desk:{' '}
+                Media & Foundations:{' '}
                 <a
                   href={`mailto:${CONTACT_DETAILS.indabaEmail}`}
                   className="text-white underline decoration-white/30 hover:decoration-[#D49B35] transition-colors"
@@ -183,7 +199,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }
           <div className="flex flex-wrap items-center gap-4">
             <span>Aviation Law & Regulatory Advisory</span>
             <span aria-hidden="true">·</span>
-            <span>Policy Research & Industry Platforms</span>
+            <span>Lenono Foundation & Aviation Indaba Partner</span>
           </div>
         </div>
       </div>

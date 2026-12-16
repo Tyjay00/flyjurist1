@@ -127,10 +127,10 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('insights')}
+              onClick={() => onNavigate('blog')}
               className="text-sm font-semibold text-[#92400E] hover:text-[#0B192C] transition-colors cursor-pointer"
             >
-              Read Intelligence Briefings →
+              Read Blog Articles →
             </button>
           </div>
         </div>

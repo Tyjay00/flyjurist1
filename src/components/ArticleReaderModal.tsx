@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, ExternalLink, X } from 'lucide-react';
 import { BriefingArticle } from '../types/content';
 import { EditorialImage } from './EditorialImage';
 
@@ -189,6 +189,17 @@ export const ArticleReaderModal: React.FC<ArticleReaderModalProps> = ({
                     <span>Consult Flying Jurist</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
+                  {article.originalUrl && (
+                    <a
+                      href={article.originalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium text-[#CBD5E1] hover:text-white border border-white/20 rounded-md transition-colors"
+                    >
+                      <span>View Original Post</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               </aside>
             </div>

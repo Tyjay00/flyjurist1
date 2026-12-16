@@ -9,9 +9,8 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomeView } from './components/HomeView';
 import { ServicesView } from './components/ServicesView';
-import { PlatformsView } from './components/PlatformsView';
-import { InsightsView } from './components/InsightsView';
-import { MagazineView } from './components/MagazineView';
+import { TeamView } from './components/TeamView';
+import { BlogView } from './components/BlogView';
 import { AboutView } from './components/AboutView';
 import { ArticleReaderModal } from './components/ArticleReaderModal';
 import { ConsultationDrawer } from './components/ConsultationDrawer';
@@ -68,19 +67,18 @@ export default function App() {
           />
         )}
 
-        {activeView === 'platforms' && (
-          <PlatformsView onNavigate={handleNavigate} />
-        )}
-
-        {activeView === 'insights' && (
-          <InsightsView
+        {activeView === 'team' && (
+          <TeamView
             onNavigate={handleNavigate}
-            onOpenArticle={setActiveArticle}
+            onOpenConsultation={handleOpenConsultation}
           />
         )}
 
-        {activeView === 'magazine' && (
-          <MagazineView onNavigate={handleNavigate} />
+        {activeView === 'blog' && (
+          <BlogView
+            onNavigate={handleNavigate}
+            onOpenArticle={setActiveArticle}
+          />
         )}
       </main>
 
