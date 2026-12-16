@@ -28,6 +28,7 @@ export interface ServicePillar {
 export interface ExternalPortal {
   id: 'aviation-indaba' | 'lenono-foundation' | 'magazine';
   title: string;
+  subtitle: string;
   description: string;
   highlights: string[];
   image: string;
@@ -43,7 +44,7 @@ export interface ExternalPortal {
 }
 
 export type BriefingCategory =
-  | 'All Articles'
+  | 'All Stories'
   | 'Regulatory & SACAA'
   | 'Safety & Human Factors'
   | 'Airspace & Treaties'
@@ -59,7 +60,7 @@ export interface LegalCitation {
 export interface BriefingArticle {
   id: string;
   slug: string;
-  category: Exclude<BriefingCategory, 'All Articles'>;
+  category: Exclude<BriefingCategory, 'All Stories'>;
   title: string;
   deck: string;
   author: string;
@@ -74,6 +75,14 @@ export interface BriefingArticle {
   paragraphs: string[];
   pullQuote: string;
   citations: LegalCitation[];
+}
+
+export interface YouTubeVideo {
+  id: string;
+  title: string;
+  tag: string;
+  thumbnail: string;
+  url: string;
 }
 
 export interface TeamMember {

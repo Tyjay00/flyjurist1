@@ -4,7 +4,9 @@ import {
   ExternalPortal,
   ServicePillar,
   TeamMember,
+  YouTubeVideo,
 } from '../types/content';
+import { ALL_ORIGINAL_BLOG_POSTS } from './blogArchive';
 
 import wordmarkLogo from '../assets/site/flying_jurist_wordmark.png';
 import footerLogo from '../assets/site/flying_logo_footer.png';
@@ -85,6 +87,10 @@ export const EXTERNAL_LINKS = {
   aviationIndaba: 'https://aviationindaba.com/',
   lenonoFoundation: 'https://www.lenonofoundation.co.za/',
   flyingJuristSite: 'https://flyingjurist.co.za/',
+  youtubeChannel: 'https://www.youtube.com/@FlyingJurist',
+  facebook: 'https://www.facebook.com/angelo.dube.98',
+  twitter: 'https://twitter.com/flyingjurist',
+  instagram: 'https://www.instagram.com/flyingjurist/',
 } as const;
 
 export const CONTACT_DETAILS = {
@@ -215,6 +221,7 @@ export const EXTERNAL_PORTALS: ExternalPortal[] = [
   {
     id: 'aviation-indaba',
     title: 'Aviation Indaba',
+    subtitle: 'aviationindaba.com',
     description:
       'Africa’s premier aviation dialogue bringing together regulators, airlines, airports, investors, and academia in Sandton to unlock sustainable connectivity, infrastructure investment, and regulatory harmonisation.',
     highlights: [
@@ -263,6 +270,7 @@ export const EXTERNAL_PORTALS: ExternalPortal[] = [
   {
     id: 'lenono-foundation',
     title: 'Lenono Foundation',
+    subtitle: 'lenonofoundation.co.za',
     description:
       'Our philanthropic implementation partner committed to aviation and aerospace youth development—changing lives through education, specialised skills pathways, career expos, and opportunity for young people across Africa.',
     highlights: [
@@ -279,6 +287,7 @@ export const EXTERNAL_PORTALS: ExternalPortal[] = [
   {
     id: 'magazine',
     title: 'The Future of Aviation in Africa',
+    subtitle: 'futureofaviationafrica.com · Issue 001',
     description:
       'Co-published by Aviation Indaba, Flying Jurist, and the CSIR—delivering accessible, research-informed perspectives on aviation sandboxes, advanced air mobility, sustainable aviation fuel, and wind tunnel testing.',
     highlights: [
@@ -294,546 +303,91 @@ export const EXTERNAL_PORTALS: ExternalPortal[] = [
   },
 ];
 
-export const BLOG_ARTICLES: BriefingArticle[] = [
+export const YOUTUBE_VIDEOS: YouTubeVideo[] = [
   {
-    id: 'cape-town-convention-25',
-    slug: 'celebrating-25-years-of-the-cape-town-convention',
-    category: 'Airspace & Treaties',
-    title: 'Celebrating 25 Years of the Cape Town Convention: Global Aviation Experts Gather in Cape Town',
-    deck: 'Marking 25 years (2001–2026) of the Cape Town Convention and Aircraft Protocol at the 2-REG McGill UNISA Conference on international asset-based fleet finance.',
-    author: 'Prof. Dr. Angelo Dube',
-    authorRole: 'CEO & Aviation Law Specialist',
-    publishedDate: 'November 28, 2026',
-    readTime: '6 min read',
-    featured: true,
-    image: SITE_ASSETS.capeTownConvention,
-    imageAlt: 'Prof. Dr. Angelo Dube beside the 2-REG McGill Cape Town Convention Conference banner in Cape Town',
-    objectPosition: 'top',
-    originalUrl: 'https://flyingjurist.co.za/2026/11/28/celebrating-25-years-of-the-cape-town-convention-global-aviation-experts-gather-in-cape-town/',
-    paragraphs: [
-      'Global aviation law practitioners, aircraft registries, financiers, and scholars convened at UNISA’s Parow Campus in Cape Town from 15–17 November 2026 to mark 25 years since the adoption of the Cape Town Convention on International Interests in Mobile Equipment and its Aircraft Equipment Protocol.',
-      'For African carriers seeking fleet renewal, the Convention’s central commercial promise lies in predictability. International lessors price sovereign and repossession risk directly into monthly lease rentals and maintenance reserve terms.',
-      'Where Civil Aviation Authorities honour Irrevocable De-Registration and Export Request Authorisations (IDERAs) strictly within statutory timelines, regional airlines unlock lower financing spreads and broader access to next-generation narrowbody and turboprop aircraft.',
-      'Through Flying Jurist’s participation alongside 2-REG Guernsey Aircraft Registry, McGill Institute of Air and Space Law, and UNISA, the forum underscored why harmonised Southern African registry filings remain pivotal to continental fleet growth.',
-    ],
-    pullQuote:
-      'Predictable IDERA and registry enforcement is the most effective legal lever African jurisdictions possess to lower airline fleet financing costs.',
-    citations: [
-      {
-        ref: 'Treaty 01',
-        statute: 'Cape Town Convention & Aircraft Equipment Protocol (2001)',
-        note: 'Establishes international security interests in mobile airframes and engines plus IDERA remedies.',
-      },
-      {
-        ref: 'Forum 02',
-        statute: '2-REG McGill UNISA Conference (Nov 2026)',
-        note: '25th anniversary symposium hosted at UNISA Parow Campus, Cape Town.',
-      },
-    ],
+    id: '9y5Rj4ICSkA',
+    title: 'Orion Cub – A Proudly South African Aircraft',
+    tag: 'Featured Documentary',
+    thumbnail: 'https://i.ytimg.com/vi/9y5Rj4ICSkA/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=9y5Rj4ICSkA',
   },
   {
-    id: 'launch-magazine-csir',
-    slug: 'launch-of-the-future-of-aviation-in-africa-magazine-a-huge-success',
-    category: 'Moot Court & Youth',
-    title: 'Launch of The Future of Aviation in Africa Magazine a Huge Success',
-    deck: 'CSIR, Flying Jurist, the Lenono Foundation NPC, and the Aviation Indaba launch Issue 001 at the Knowledge Commons Boardroom in Pretoria.',
-    author: 'Flying Jurist Editorial',
-    authorRole: 'Communications & Research Desk',
-    publishedDate: 'November 25, 2026',
-    readTime: '5 min read',
-    featured: true,
-    image: SITE_ASSETS.magazineLaunch,
-    imageAlt: 'Launch of The Future of Aviation in Africa Magazine at CSIR Knowledge Commons in Pretoria',
-    objectPosition: 'center',
-    originalUrl: 'https://flyingjurist.co.za/2026/11/25/launch-of-the-future-of-aviation-in-africa-magazine-a-huge-success/',
-    paragraphs: [
-      'The resounding sentiment at the launch of The Future of Aviation in Africa Magazine at the Council for Scientific and Industrial Research (CSIR) in Pretoria was that the future of aviation on the African continent is in the hands of Africans themselves.',
-      'The launch marked the culmination of a strategic partnership between the CSIR, Flying Jurist, the Lenono Foundation NPC, and the team behind Aviation Indaba.',
-      'Guided by Lenono Foundation Board Member and practicing attorney Ms. Juliet Siwela as programme director, industry leaders, engineers, and scholars reflected on how accessible research strengthens African aviation policy, engineering, and investment.',
-    ],
-    pullQuote:
-      'Africa must not merely consume aviation knowledge developed elsewhere—it must author and export solutions shaped for continental skies.',
-    citations: [
-      {
-        ref: 'Publication',
-        statute: 'The Future of Aviation in Africa · Issue 001',
-        note: 'Full digital edition and downloadable PDF available at futureofaviationafrica.com.',
-      },
-    ],
+    id: 'M2EChCNPccw',
+    title: 'Aviation Indaba 2025 – Power FM Interview with Prof. Angelo Dube',
+    tag: 'Broadcast Feature',
+    thumbnail: 'https://i.ytimg.com/vi/M2EChCNPccw/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=M2EChCNPccw',
   },
   {
-    id: 'academia-industry-conference',
-    slug: 'a-very-timely-conference-sees-academia-and-the-aviation-industry-collaborate',
-    category: 'Airspace & Treaties',
-    title: 'A Very Timely Conference Sees Academia and the Aviation Industry Collaborate',
-    deck: 'Inside the McGill University, 2-REG Aircraft Registry, and UNISA collaboration examining aircraft finance and international asset security.',
-    author: 'Prof. Dr. Angelo Dube',
-    authorRole: 'CEO & Aviation Law Specialist',
-    publishedDate: 'November 14, 2026',
-    readTime: '4 min read',
-    image: SITE_ASSETS.indabaSpeakers,
-    imageAlt: 'Aviation legal speakers at the 2-REG McGill UNISA collaborative conference',
-    objectPosition: 'top',
-    originalUrl: 'https://flyingjurist.co.za/2026/11/14/a-very-timely-conference-sees-academia-and-the-aviation-industry-collaborate/',
-    paragraphs: [
-      'Bridging academic legal scholarship with airline and registry practice requires intentional forums where practitioners and researchers interrogate real operational constraints together.',
-      'Hosted at UNISA’s Parow Campus in Cape Town in partnership with McGill University and 2-REG, the symposium placed African civil aviation registries and lessors in direct dialogue over asset-based aircraft financing.',
-      'Through practical case studies on repossession certainty, insolvency alternatives, and cross-border engine leasing, delegates charted ways to deepen domestic legal expertise across the continent.',
-    ],
-    pullQuote:
-      'When academia, registries, and airlines sit at the same table, statutory reform stops being theoretical and unlocks fleet capital.',
-    citations: [
-      {
-        ref: 'Partner 01',
-        statute: 'McGill University · 2-REG · UNISA',
-        note: 'Collaborative air and space law symposium held in Cape Town.',
-      },
-    ],
+    id: 'qvoxXSQQ5DA',
+    title: 'Prof. Angelo Dube Speaks on Aviation Indaba',
+    tag: 'Leadership Keynote',
+    thumbnail: 'https://i.ytimg.com/vi/qvoxXSQQ5DA/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=qvoxXSQQ5DA',
   },
   {
-    id: 'mental-health-flight-deck',
-    slug: 'mental-health-in-aviation-alt-academy-safety-meeting',
-    category: 'Safety & Human Factors',
-    title: 'Mental Health in Aviation: The Human Factor We Cannot Afford to Overlook',
-    deck: 'Lessons from Alt Academy’s Safety Meeting on balancing aeromedical fitness standards with confidential psychological support pathways for flight crew.',
-    author: 'Capt. Sipho Mangesi',
-    authorRole: 'Head of Internationalisation & Flight Instructor',
-    publishedDate: 'November 8, 2026',
-    readTime: '5 min read',
-    featured: true,
-    image: SITE_ASSETS.mentalHealth,
-    imageAlt: 'Aviation safety meeting and industry roundtable on human factors and mental health',
-    objectPosition: 'center',
-    originalUrl: 'https://flyingjurist.co.za/2026/11/08/mental-health-in-aviation-the-human-factor-we-cannot-afford-to-overlook-lessons-from-alt-academys-safety-meeting/',
-    paragraphs: [
-      'Across global and African aviation corridors, pilot and air traffic controller mental wellbeing has moved from the periphery of human factors briefings to the centre of airworthiness policy. Yet stigma and fear of immediate medical grounding remain the single greatest barrier preventing crew members from seeking timely clinical support.',
-      'Under Part 67 medical certification frameworks, designated aviation medical examiners (DAMEs) carry a heavy statutory responsibility to safeguard airspace safety. When regulatory guidance treats transient stress or treatable anxiety identically to disqualifying pathology, aircrew inevitably default to concealment rather than disclosure.',
-      'A sustainable Southern African model pairs confidential peer-support programmes—aligned with ICAO Doc 9683 human factors principles—with transparent return-to-duty protocols discussed during Alt Academy’s safety engagement.',
-    ],
-    pullQuote:
-      'Protecting the skies requires protecting the people who fly them; confidential clinical pathways strengthen rather than compromise aeromedical oversight.',
-    citations: [
-      {
-        ref: 'Reg. 01',
-        statute: 'SACAR Part 67',
-        note: 'Medical certification classes, validity intervals, and DAME reporting obligations in South Africa.',
-      },
-      {
-        ref: 'Doc. 02',
-        statute: 'ICAO Doc 9683 / Manual of Civil Aviation Medicine',
-        note: 'International benchmarks for crew peer-support and non-punitive psychological screening.',
-      },
-    ],
+    id: '3_OMvwMHSXM',
+    title: 'Aviation Indaba 2025 – Sandton Johannesburg',
+    tag: 'Conference Highlight',
+    thumbnail: 'https://i.ytimg.com/vi/3_OMvwMHSXM/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=3_OMvwMHSXM',
   },
   {
-    id: 'sacaa-annual-report-representation',
-    slug: 'state-of-south-african-aviation-sacaa-annual-report',
-    category: 'Regulatory & SACAA',
-    title: 'The State of South African Aviation: What SACAA’s Annual Report Tells Us About Representation',
-    deck: 'Dissecting licensing demographics, oversight findings, and transformation benchmarks across pilots, air traffic controllers, and licensed aircraft engineers.',
-    author: 'Ms. Vuyolwethu Musoke',
-    authorRole: 'Investigative Scientist & Aviation Law Researcher',
-    publishedDate: 'October 13, 2026',
-    readTime: '6 min read',
-    image: SITE_ASSETS.sacaaReport,
-    imageAlt: 'South African aviation professionals across flight deck, ATC, maintenance, and RPAS operations',
-    objectPosition: 'top',
-    originalUrl: 'https://flyingjurist.co.za/2026/10/13/the-state-of-south-african-aviation-what-sacaas-annual-report-tells-us-about-representation-in-the-aviation-sector/',
-    paragraphs: [
-      'Safety governance and sector transformation in South African civil aviation intersect directly in the South African Civil Aviation Authority (SACAA) Annual Report. Behind headline compliance rates lie critical structural indicators on who enters—and remains in—licensed technical aviation careers.',
-      'Reviewing active commercial pilot licences, aircraft maintenance engineer ratings, and remotely piloted aircraft system (RPAS) approvals reveals persistent bottlenecks at the hour-building and type-rating transition stages.',
-      'Without structured mentorship bridges, accessible career pathways, and transparent Approved Training Organisation (ATO) funding models, early licensing gains fail to translate into senior command and engineering representation.',
-    ],
-    pullQuote:
-      'Transformation in South African skies requires sustainable mentorship and institutional access beyond initial student licensing.',
-    citations: [
-      {
-        ref: 'Statute 01',
-        statute: 'Civil Aviation Act 13 of 2009 (SA)',
-        note: 'Establishes SACAA oversight mandate, safety reporting, and transformation duties.',
-      },
-      {
-        ref: 'Reg. 02',
-        statute: 'SACAR Part 61 & Part 66',
-        note: 'Governs pilot licensing, commercial progression, and aircraft maintenance engineer ratings.',
-      },
-    ],
+    id: 't207QVmhtUk',
+    title: 'ATNS Career Expo – Kroonstad Airfield',
+    tag: 'Youth & Skills',
+    thumbnail: 'https://i.ytimg.com/vi/t207QVmhtUk/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=t207QVmhtUk',
   },
   {
-    id: 'flydubai-fz1073-cockpit',
-    slug: 'when-the-cockpit-became-the-threat-flydubai-fz1073',
-    category: 'Airspace & Treaties',
-    title: 'When the Cockpit Became the Threat: Lessons from the FlyDubai FZ1073 Incident',
-    deck: 'Examining flight-deck authority, airline crew risk protocols, and cross-border criminal jurisdiction under Tokyo and Montreal air law frameworks.',
-    author: 'Prof. Dr. Angelo Dube',
-    authorRole: 'CEO & Aviation Law Specialist',
-    publishedDate: 'September 30, 2026',
-    readTime: '7 min read',
-    image: SITE_ASSETS.flydubaiIncident,
-    imageAlt: 'Commercial passenger jet on airport apron with ground response stairs deployed',
-    objectPosition: 'center',
-    originalUrl: 'https://flyingjurist.co.za/2026/09/30/when-the-cockpit-became-the-threat-lessons-from-the-flydubai-fz1073-incident/',
-    paragraphs: [
-      'High-profile flight-deck and cabin security incidents test the outer boundaries of aircraft commander authority under international air law. Whenever crew conduct or cockpit security breaks down, multiple state jurisdictions collide simultaneously: the State of Registration, the State of the Operator, and the State of Landing.',
-      'Under the 1963 Tokyo Convention and the 2014 Montreal Protocol, clear evidentiary documentation, crew vetting, and two-person cockpit access rules are indispensable operational safeguards.',
-      'For African carriers operating high-frequency regional and Middle East corridors, aligning Flight Operations Manuals with international security directives prevents protracted multi-jurisdictional liability exposure.',
-    ],
-    pullQuote:
-      'Jurisdictional clarity and flight-deck governance must work seamlessly before an aircraft ever crosses international airspace.',
-    citations: [
-      {
-        ref: 'Treaty 01',
-        statute: 'Tokyo Convention (1963) & Montreal Protocol (2014)',
-        note: 'Defines commander powers and extends jurisdiction to the State of Landing and Operator.',
-      },
-    ],
-  },
-  {
-    id: 'unisa-aerotropolis-symposium',
-    slug: 'from-or-tambo-to-the-rural-airfield-unisa-aerotropolis-symposium',
-    category: 'Regulatory & SACAA',
-    title: 'From OR Tambo to the Rural Airfield: Rethinking Aviation’s Economic Footprint at the Second UNISA Aerotropolis Symposium',
-    deck: 'How multidisciplinary planning linking economists, lawyers, and engineers turns airports and rural airfields into engines of local value.',
-    author: 'Flying Jurist Research Desk',
-    authorRole: 'Policy & Infrastructure Analysis',
-    publishedDate: 'September 9, 2026',
-    readTime: '5 min read',
-    image: SITE_ASSETS.avIndabaBanner,
-    imageAlt: 'Second UNISA Aerotropolis Symposium policy dialogue',
-    objectPosition: 'center',
-    originalUrl: 'https://flyingjurist.co.za/2026/09/09/from-or-tambo-to-the-rural-airfield-rethinking-aviations-economic-footprint-at-the-second-unisa-aerotropolis-symposium/',
-    paragraphs: [
-      'Hosted by the UNISA Gauteng Region alongside the Colleges of Law, Economic and Management Sciences, and Science, Engineering and Technology, the Second Aerotropolis Symposium examined how African airfields can drive regional trade and industrial development.',
-      'An aerotropolis cannot be built by engineers or planners alone—it requires aviation lawyers, municipal economists, environmental regulators, and postgraduate researchers aligned around community livelihoods.',
-      'Extending connectivity beyond major international hubs to secondary and rural airfields creates cargo, agro-processing, emergency medical, and training corridors across Southern Africa.',
-    ],
-    pullQuote:
-      'An aerotropolis succeeds when legal governance, municipal planning, and rural airfield access evolve together.',
-    citations: [
-      {
-        ref: 'Symposium',
-        statute: 'UNISA 2nd Aerotropolis Symposium (Sep 2026)',
-        note: 'Joint interdisciplinary forum uniting Law, Economics, and Engineering faculties.',
-      },
-    ],
-  },
-  {
-    id: 'lanseria-infrastructure-growth',
-    slug: 'lanseria-is-growing-but-can-infrastructure-keep-up',
-    category: 'Regulatory & SACAA',
-    title: 'Lanseria Is Growing, But Can the Infrastructure Keep Up?',
-    deck: 'Evaluating Gauteng secondary airport capacity, general aviation hangar expansion, and aerotropolis policy coordination.',
-    author: 'Ms. Keke Nzhadzhaba',
-    authorRole: 'Business Development & Aviation Strategist',
-    publishedDate: 'September 1, 2026',
-    readTime: '5 min read',
-    image: SITE_ASSETS.lanseriaGrowth,
-    imageAlt: 'Aviation infrastructure seminar presentation on regional airport growth',
-    objectPosition: 'center',
-    originalUrl: 'https://flyingjurist.co.za/2026/09/01/lanseria-is-growing-but-can-the-infrastructure-keep-up/',
-    paragraphs: [
-      'As commercial charter, corporate turboprop, and regional scheduled traffic expand across Gauteng, Lanseria International Airport faces mounting pressure on terminal aprons, hangarage, and surface transport corridors.',
-      'Sustaining Lanseria’s dual role as both a bustling general aviation training hub and a commercial regional gateway requires coordinated municipal zoning, air traffic service investment, and transparent airport tariff governance.',
-      'Connecting regional airfields into a coherent Gauteng aerotropolis network unlocks freight, MRO, and pilot training employment without stranding secondary operators.',
-    ],
-    pullQuote:
-      'Airport infrastructure expansion must protect general aviation training slots alongside commercial terminal growth.',
-    citations: [
-      {
-        ref: 'Policy 01',
-        statute: 'South African White Paper on National Civil Aviation Policy',
-        note: 'Framework for secondary airport capacity, general aviation protection, and aerotropolis corridors.',
-      },
-    ],
-  },
-  {
-    id: 'moot-court-constitution-hill',
-    slug: 'african-aviation-law-moot-court-competition',
-    category: 'Moot Court & Youth',
-    title: 'Flying Jurist Launches African Aviation Law Moot Court Competition for Next-Gen Lawyers',
-    deck: 'Developing continental appellate advocacy in aircraft finance, drone regulation, and international carrier liability at Constitution Hill.',
-    author: 'Prof. Dr. Angelo Dube',
-    authorRole: 'CEO & Aviation Law Specialist',
-    publishedDate: 'August 15, 2026',
-    readTime: '4 min read',
-    image: SITE_ASSETS.mootCourt,
-    imageAlt: 'Aeronautical Society of South Africa and CSIR aviation law conference',
-    objectPosition: 'center',
-    originalUrl: 'https://flyingjurist.co.za/2026/08/15/flying-jurist-launches-african-aviation-law-moot-court-competition-to-develop-the-next-generation-of-aviation-lawyers/',
-    paragraphs: [
-      'Specialized aviation litigation and transactional counsel in Africa has historically been concentrated in a handful of metropolitan practices or outsourced overseas. Addressing that capacity gap requires deliberate investment in law faculties and young practitioners long before they enter chambers.',
-      'Convened at Constitution Hill in Johannesburg, the African Aviation Law Moot Court Competition challenges student teams with disputes spanning Cape Town Convention aircraft repossession, unmanned aircraft airspace integration, and Montreal Convention carrier liability.',
-      'By placing university advocates before sitting judges, airline general counsel, and SACAA legal officers, the competition builds an enduring continental pipeline of aviation-literate jurists.',
-    ],
-    pullQuote:
-      'Transforming African aviation requires African jurists trained to argue complex treaty and technical disputes on home soil.',
-    citations: [
-      {
-        ref: 'Initiative 01',
-        statute: 'African Aviation Law Moot Court Competition',
-        note: 'Annual appellate advocacy programme convened at Constitution Hill, Johannesburg.',
-      },
-    ],
-  },
-  {
-    id: 'sustainable-talent-engine',
-    slug: 'africa-doesnt-just-need-more-aviators-it-needs-a-sustainable-talent-engine',
-    category: 'Transformation & Talent',
-    title: 'Africa Doesn’t Just Need More Aviators – It Needs a Sustainable Talent Engine',
-    deck: 'From the AESSA Conference in Stellenbosch: reimagining universities, industry, and sustainable pipelines for African aerospace talent.',
-    author: 'Prof. Dr. Angelo Dube',
-    authorRole: 'CEO & Distinguished Professor of Aviation Studies',
-    publishedDate: 'August 11, 2026',
-    readTime: '5 min read',
-    image: SITE_ASSETS.magWindTunnel,
-    imageAlt: 'Commercial jetliner on runway apron representing continental aviation talent needs',
-    objectPosition: 'center',
-    originalUrl: 'https://flyingjurist.co.za/2026/08/11/africa-doesnt-just-need-more-aviators-it-needs-a-sustainable-talent-engine/',
-    paragraphs: [
-      'At the Aeronautical Society of South Africa (AESSA) Conference in Stellenbosch, Prof. Angelo Dube challenged industry and universities to move beyond ad-hoc training bursaries toward an integrated talent engine.',
-      'Graduating more student pilots without connecting them to multi-crew bridges, maintenance apprenticeship slots, air law research chairs, and carrier absorbability leaves skilled youth stranded.',
-      'Sustainable transformation links secondary STEM outreach, university aerospace research, ATO quality assurance, and airline cadetships into a unified continental framework.',
-    ],
-    pullQuote:
-      'Africa does not suffer from a shortage of ambition—it needs an institutional talent engine linking classrooms to cockpits and hangars.',
-    citations: [
-      {
-        ref: 'Keynote',
-        statute: 'AESSA Conference · Stellenbosch (Jul 2026)',
-        note: 'Keynote address on reimagining university–industry talent pipelines.',
-      },
-    ],
-  },
-  {
-    id: 'mandela-day-lenono-foundation',
-    slug: 'from-inspiration-to-aspiration-flying-jurist-and-lenono-foundation-npc',
-    category: 'Moot Court & Youth',
-    title: 'From Inspiration to Aspiration: Flying Jurist and Lenono Foundation NPC Mark Nelson Mandela Day at Lanseria',
-    deck: 'Investing in Africa’s future aviators at the Axis Aviation Hangar career expo alongside Lanseria International Airport and Saab Grintek Defence.',
-    author: 'Flying Jurist & Lenono Foundation',
-    authorRole: 'Community & Youth Development',
-    publishedDate: 'July 18, 2026',
-    readTime: '5 min read',
-    image: SITE_ASSETS.mentee,
-    imageAlt: 'Aspiring young African aviator in aviation career outreach hangar',
-    objectPosition: 'top',
-    originalUrl: 'https://flyingjurist.co.za/2026/07/18/from-inspiration-to-aspiration-flying-jurist-and-lenono-foundation-npc-mark-nelson-mandela-day-by-investing-in-africas-future-aviators/',
-    paragraphs: [
-      'Rather than limiting Nelson Mandela International Day to sixty-seven minutes of symbolic outreach, Flying Jurist and implementation partner Lenono Foundation NPC convened learners inside Axis Aviation Hangar at Lanseria International Airport.',
-      'Hosted alongside Lanseria International Airport and Saab Grintek Defence, the career expo introduced high school learners to active pilots, aircraft engineers, radar specialists, and aviation lawyers.',
-      'Direct mentorship turns abstract aspiration into concrete subject choices, bursary readiness, and entry into technical aerospace fields.',
-    ],
-    pullQuote:
-      'Madiba’s legacy calls for deliberate, structural creation of opportunities that empower Africa’s next generation of aviators.',
-    citations: [
-      {
-        ref: 'Partner',
-        statute: 'Lenono Foundation NPC · lenonofoundation.co.za',
-        note: 'Dedicated philanthropic initiative expanding rural and youth access to aerospace education.',
-      },
-    ],
-  },
-  {
-    id: 'beyond-words-gender-language',
-    slug: 'beyond-words-rethinking-gender-and-language-in-aviation',
-    category: 'Transformation & Talent',
-    title: 'Beyond Words: Rethinking Gender and Language in Aviation',
-    deck: 'Examining the shift from “unmanned” to “uncrewed” and why inclusive terminology must translate into tangible structural equity.',
-    author: 'Flying Jurist Editorial',
-    authorRole: 'Policy & Transformation Desk',
-    publishedDate: 'April 28, 2026',
-    readTime: '4 min read',
-    image: SITE_ASSETS.magAamAfrica,
-    imageAlt: 'Uncrewed aircraft operating over Southern African plateau',
-    objectPosition: 'center',
-    originalUrl: 'https://flyingjurist.co.za/2026/04/28/beyond-words-rethinking-gender-and-language-in-aviation/',
-    paragraphs: [
-      'Global aviation bodies are increasingly shifting terminology from “unmanned aerial systems” toward gender-neutral forms such as “uncrewed” or “remotely piloted aircraft systems.”',
-      'While linguistic inclusivity signals evolving industry norms, real progress depends on reforming hiring pipelines, maternity protections in flight operations, and equitable access to command upgrades.',
-      'Statutory frameworks and company policies must pair modern terminology with measurable representation across flight decks, maintenance hangars, and boardrooms.',
-    ],
-    pullQuote:
-      'Inclusive aviation language matters most when backed by real access to flight decks, engineering bays, and executive leadership.',
-    citations: [
-      {
-        ref: 'Reg. 01',
-        statute: 'ICAO Annex Terminology & SACAR Part 101',
-        note: 'Remotely Piloted Aircraft Systems (RPAS) classification standards.',
-      },
-    ],
-  },
-  {
-    id: 'lesotho-youth-aviation-promise',
-    slug: 'between-the-hills-and-the-runway-lesotho-youth',
-    category: 'Moot Court & Youth',
-    title: 'Between the Hills and the Runway: Reimagining Aviation’s Promise for Lesotho’s Youth',
-    deck: 'Community-centred career guidance in Butha-Buthe bringing high-altitude regional aviation pathways to young Southern Africans.',
-    author: 'Flying Jurist Outreach Team',
-    authorRole: 'Market & Youth Development',
-    publishedDate: 'February 20, 2026',
-    readTime: '4 min read',
-    image: SITE_ASSETS.orionCub,
-    imageAlt: 'Training aircraft used in regional pilot outreach across Southern Africa',
-    objectPosition: 'center',
-    originalUrl: 'https://flyingjurist.co.za/2026/02/20/between-the-hills-and-the-runway-reimagining-aviations-promise-for-lesothos-youth/',
-    paragraphs: [
-      'At 5,300 feet in Butha-Buthe, Lesotho, Flying Jurist hosted capacity-building and aviation career guidance dialogues for rural and peri-urban youth looking beyond mountain barriers toward skies of opportunity.',
-      'For landlocked mountain states like Lesotho, aviation is not a luxury—it is essential humanitarian, medical, tourism, and regional economic infrastructure.',
-      'Cross-border engagement ensures Southern Africa’s neighbouring states build shared technical training and licensing reciprocity.',
-    ],
-    pullQuote:
-      'Every mountain runway is a reminder that geographic remoteness should never lock young talent out of aviation careers.',
-    citations: [
-      {
-        ref: 'Outreach',
-        statute: 'Butha-Buthe Regional Career Dialogue (Feb 2026)',
-        note: 'Cross-border youth awareness programme in the Kingdom of Lesotho.',
-      },
-    ],
-  },
-  {
-    id: 'who-really-gets-to-fly',
-    slug: 'who-really-gets-to-fly-gender-power-and-transformation',
-    category: 'Transformation & Talent',
-    title: 'Who Really Gets to Fly? Gender, Power and the Unfinished Business of Transformation in South African Aviation',
-    deck: 'Why women representing 13% of licensed pilots in South Africa signals a structural bottleneck requiring systemic capital and mentorship reform.',
-    author: 'Flying Jurist Research Desk',
-    authorRole: 'Policy & Sector Analysis',
-    publishedDate: 'January 5, 2026',
-    readTime: '6 min read',
-    image: SITE_ASSETS.hangarPilot,
-    imageAlt: 'Commercial pilot beside ZS-registered aircraft in South Africa',
-    objectPosition: 'top',
-    originalUrl: 'https://flyingjurist.co.za/2026/01/05/who-really-gets-to-fly-gender-power-and-the-unfinished-business-of-transformation-in-south-african-aviation/',
-    paragraphs: [
-      'SACAA’s Annual Report figures show female licensed pilots creeping from 12% to 13% year-on-year—an incremental shift that masks deep structural hurdles in funding, flight hour progression, and retention.',
-      'Transformation cannot be measured solely at private pilot enrolment; it must be tracked through airline ATPL upgrades, chief flying instructor appointments, and aircraft maintenance signatory authority.',
-      'Industry funds, operators, and regulators must collaborate on transparent multi-year career bridge programmes.',
-    ],
-    pullQuote:
-      'Incremental 1% annual shifts are too slow for an industry built on precision planning and long-term safety horizons.',
-    citations: [
-      {
-        ref: 'Data 01',
-        statute: 'SACAA Annual Report 2024/2025',
-        note: 'South African civil aviation licensing demographics across flight crew and engineering.',
-      },
-    ],
-  },
-  {
-    id: 'general-aviation-accident-spike',
-    slug: 'when-the-margin-for-error-shrinks-ga-accidents-sacaa',
-    category: 'Safety & Human Factors',
-    title: 'When the Margin for Error Shrinks: Reflecting on the Recent Spike in General Aviation Accidents',
-    deck: 'Examining flight training culture, risk management, passenger pressure, and SACAA alerts across South African general aviation.',
-    author: 'Capt. Sipho Mangesi',
-    authorRole: 'Head of Internationalisation & Flight Instructor',
-    publishedDate: 'December 17, 2025',
-    readTime: '5 min read',
-    image: SITE_ASSETS.magTestingFuture,
-    imageAlt: 'Aircraft manoeuvres underscoring general aviation flight discipline',
-    objectPosition: 'center',
-    originalUrl: 'https://flyingjurist.co.za/2025/12/17/when-the-margin-for-error-shrinks-reflecting-on-the-recent-spike-in-general-aviation-accidents-that-got-the-sacaa-worried-2/',
-    paragraphs: [
-      'Following a concerning sequence of fatal general aviation accidents, SACAA urged student pilots, instructors, private owners, and clubs to re-examine pre-flight decision-making and threat-and-error management.',
-      'Informal passenger expectations—getting asked to “take friends for a spin”—can subtly nudge low-time pilots into marginal weather, high density-altitude density traps, or unfamiliar strips.',
-      'Instilling a non-punitive safety reporting and recurrent proficiency culture across flying clubs saves lives before Airspeed-Altitude-Margin margins evaporate.',
-    ],
-    pullQuote:
-      'True airmanship lies in the quiet discipline to cancel a flight when environmental or human factors narrow your safety margin.',
-    citations: [
-      {
-        ref: 'Safety',
-        statute: 'SACAA General Aviation Safety Alert & SACAR Part 91',
-        note: 'General operating and flight rules governing non-commercial passenger operations.',
-      },
-    ],
-  },
-  {
-    id: 'inhlanyelo-hub-drone-masterclass',
-    slug: 'inhlanyelo-hubs-drone-masterclass-future-that-works',
-    category: 'Regulatory & SACAA',
-    title: 'Inhlanyelo Hub’s Drone Masterclass: What the Drone Sector Taught Us About Building a Future That Works',
-    deck: 'Inside Midrand’s drone entrepreneurship forum turning Part 101 RPAS operators into scalable African technology businesses.',
-    author: 'Flying Jurist Editorial',
-    authorRole: 'UAS & Innovation Practice',
-    publishedDate: 'December 5, 2025',
-    readTime: '4 min read',
-    image: SITE_ASSETS.magSurvivalUas,
-    imageAlt: 'UAS remote pilot operating a drone ground control station',
-    objectPosition: 'center',
-    originalUrl: 'https://flyingjurist.co.za/2025/12/05/inhlanyelo-hubs-drone-masterclass-what-the-drone-sector-taught-us-about-building-a-future-that-works/',
-    paragraphs: [
-      'Convened at the Midrand Conference Centre and opened by Prof. Annemarie Davis, the Inhlanyelo Hub Drone Masterclass demonstrated how regulatory clarity unlocks practical drone entrepreneurship across agriculture, mining, inspection, and cargo.',
-      'Rather than viewing Part 101 ROC approvals as insurmountable paperwork, successful South African drone startups integrate compliance, insurance, and battery-thermal safety into their core business model.',
-    ],
-    pullQuote:
-      'Regulatory sandboxes and practical RPAS compliance turn drone enthusiasts into bankable African technology builders.',
-    citations: [
-      {
-        ref: 'Reg. 01',
-        statute: 'SACAR Part 101 (RPAS)',
-        note: 'Governs remote pilot licences (RPL) and RPAS Operating Certificates (ROC).',
-      },
-    ],
-  },
-  {
-    id: 'rustenburg-career-expo',
-    slug: 'taking-aviation-to-the-people-rustenburg-career-expo',
-    category: 'Moot Court & Youth',
-    title: 'Taking Aviation to the People: Reflections from the Rustenburg Career Expo',
-    deck: 'Five days at Bojanala Airfield introducing learners across North West schools to aviation, aerospace, and maritime careers.',
-    author: 'Flying Jurist Outreach Team',
-    authorRole: 'Market & Youth Development',
-    publishedDate: 'October 15, 2025',
-    readTime: '4 min read',
-    image: SITE_ASSETS.magClearedGreen,
-    imageAlt: 'Bojanala Airfield runway opening aviation careers to Rustenburg students',
-    objectPosition: 'center',
-    originalUrl: 'https://flyingjurist.co.za/2025/10/15/taking-aviation-to-the-people-reflections-from-the-rustenburg-career-expo/',
-    paragraphs: [
-      'Over five days at Bojanala Airfield in Rustenburg, learners from surrounding schools stepped onto an active runway environment for their very first direct encounter with aircraft, cockpit instruments, and maritime–aerospace careers.',
-      'Bringing careers to secondary airfields outside major metropolitan cities ensures rural learners see aviation as an attainable engineering, regulatory, and flight pathway.',
-    ],
-    pullQuote:
-      'Stepping onto a live airfield transforms distant curiosity into a tangible, lifelong career horizon.',
-    citations: [
-      {
-        ref: 'Outreach',
-        statute: 'Bojanala Airfield Career Expo · Rustenburg',
-        note: 'Five-day aviation, aerospace, and maritime education showcase.',
-      },
-    ],
-  },
-  {
-    id: 'dr-brian-suckling-doctorate',
-    slug: 'two-doctorates-and-a-vision-for-safer-skies-dr-brian-suckling',
-    category: 'Airspace & Treaties',
-    title: 'Two Doctorates and a Vision for Safer Skies: Dr Brian Suckling’s Aviation Law Breakthrough',
-    deck: 'Honouring retired airline captain Dr Brian Suckling on earning a second doctorate in Aviation Law at UNISA.',
-    author: 'Flying Jurist Editorial',
-    authorRole: 'Academic & Advisory Desk',
-    publishedDate: 'June 13, 2025',
-    readTime: '4 min read',
-    image: SITE_ASSETS.heroWidebody,
-    imageAlt: 'Commercial flight deck honoring retired airline captain and aviation law scholar Dr Brian Suckling',
-    objectPosition: 'center',
-    originalUrl: 'https://flyingjurist.co.za/2025/06/13/two-doctorates-and-a-vision-for-safer-skies-dr-brian-sucklings-aviation-law-breakthrough/',
-    paragraphs: [
-      'Blending decades of airline command experience with legal doctoral research, Dr. Brian Suckling crossed the graduation stage at UNISA in Durban to earn his second PhD—in Aviation Law.',
-      'As a member of Flying Jurist’s Board of Expert Advisors, Dr. Suckling exemplifies the union of cockpit operational wisdom and rigorous legal scholarship that strengthens aviation safety across Africa.',
-    ],
-    pullQuote:
-      'Combining airline command hours with doctoral air law scholarship yields safety jurisprudence rooted in cockpit reality.',
-    citations: [
-      {
-        ref: 'Scholar',
-        statute: 'UNISA Aviation Law Doctoral Research',
-        note: 'Dr. Brian Suckling · Flying Jurist Board of Expert Advisors.',
-      },
-    ],
+    id: 'fv82oQ5qfg8',
+    title: 'West Coast Airshow Reflection & General Aviation Safety',
+    tag: 'Safety Commentary',
+    thumbnail: 'https://i.ytimg.com/vi/fv82oQ5qfg8/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=fv82oQ5qfg8',
   },
 ];
+
+// Full unnumbered archive sourced directly from https://flyingjurist.co.za/blog/
+const LOCAL_IMAGE_OVERRIDES: Record<string, string> = {
+  'celebrating-25-years-of-the-cape-town-convention-global-aviation-experts-gather-in-cape-town':
+    SITE_ASSETS.capeTownConvention,
+  'launch-of-the-future-of-aviation-in-africa-magazine-a-huge-success':
+    SITE_ASSETS.magazineLaunch,
+  'a-very-timely-conference-sees-academia-and-the-aviation-industry-collaborate':
+    SITE_ASSETS.indabaSpeakers,
+  'mental-health-in-aviation-the-human-factor-we-cannot-afford-to-overlook-lessons-from-alt-academys-safety-meeting':
+    SITE_ASSETS.mentalHealth,
+  'the-state-of-south-african-aviation-what-sacaas-annual-report-tells-us-about-representation-in-the-aviation-sector':
+    SITE_ASSETS.sacaaReport,
+  'when-the-cockpit-became-the-threat-lessons-from-the-flydubai-fz1073-incident':
+    SITE_ASSETS.flydubaiIncident,
+  'from-or-tambo-to-the-rural-airfield-rethinking-aviations-economic-footprint-at-the-second-unisa-aerotropolis-symposium':
+    SITE_ASSETS.avIndabaBanner,
+  'lanseria-is-growing-but-can-the-infrastructure-keep-up':
+    SITE_ASSETS.lanseriaGrowth,
+  'flying-jurist-launches-african-aviation-law-moot-court-competition-to-develop-the-next-generation-of-aviation-lawyers':
+    SITE_ASSETS.mootCourt,
+  'from-inspiration-to-aspiration-flying-jurist-and-lenono-foundation-npc-mark-nelson-mandela-day-by-investing-in-africas-future-aviators':
+    SITE_ASSETS.lenonoFoundationImg,
+  'who-really-gets-to-fly-gender-power-and-the-unfinished-business-of-transformation-in-south-african-aviation':
+    SITE_ASSETS.hangarPilot,
+  'orion-cub-takes-centre-stage-at-aero-club-of-south-africas-air-week-2025':
+    SITE_ASSETS.orionCub,
+  'intro-flights-project':
+    SITE_ASSETS.heroRunway,
+  'hangar-conversations':
+    SITE_ASSETS.hangarPilot,
+  'aviation-indaba':
+    SITE_ASSETS.indabaAudience,
+  'mentorship-project':
+    SITE_ASSETS.mentee,
+};
+
+export const BLOG_ARTICLES: BriefingArticle[] = ALL_ORIGINAL_BLOG_POSTS.map((post) => ({
+  ...post,
+  image: LOCAL_IMAGE_OVERRIDES[post.slug] || post.image || SITE_ASSETS.heroRunway,
+}));
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {

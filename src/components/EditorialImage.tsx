@@ -46,14 +46,15 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#EBE7DF] ${aspectClass} ${className}`}>
+    <div className={`relative overflow-hidden bg-[#EDF3FA] ${aspectClass} ${className}`}>
       <img
         src={src}
         alt={alt}
         referrerPolicy="no-referrer"
         loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
         onError={() => setHasError(true)}
-        className={`w-full h-full object-cover transition-transform duration-500 ${
+        className={`w-full h-full object-cover transition-transform duration-500 ease-out transform-gpu ${
           objectPosition === 'top' ? 'object-top' : 'object-center'
         }`}
       />
