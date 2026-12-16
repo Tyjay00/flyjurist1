@@ -27,9 +27,7 @@ export interface ServicePillar {
 
 export interface ExternalPortal {
   id: 'aviation-indaba' | 'lenono-foundation' | 'magazine';
-  index: string;
   title: string;
-  subtitle: string;
   description: string;
   highlights: string[];
   image: string;

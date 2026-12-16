@@ -350,9 +350,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       )}
                     </a>
                     <div className="p-6 sm:p-7 space-y-3">
-                      <p className="font-mono text-xs uppercase tracking-wider text-[#D49B35]">
-                        {portal.index}. {portal.subtitle}
-                      </p>
                       <h3 className="font-serif text-xl sm:text-2xl font-semibold text-white leading-snug">
                         <a
                           href={portal.url}

@@ -214,9 +214,7 @@ export const SERVICE_PILLARS: ServicePillar[] = [
 export const EXTERNAL_PORTALS: ExternalPortal[] = [
   {
     id: 'aviation-indaba',
-    index: '01',
     title: 'Aviation Indaba',
-    subtitle: 'aviationindaba.com',
     description:
       'Africa’s premier aviation dialogue bringing together regulators, airlines, airports, investors, and academia in Sandton to unlock sustainable connectivity, infrastructure investment, and regulatory harmonisation.',
     highlights: [
@@ -264,9 +262,7 @@ export const EXTERNAL_PORTALS: ExternalPortal[] = [
   },
   {
     id: 'lenono-foundation',
-    index: '02',
     title: 'Lenono Foundation',
-    subtitle: 'lenonofoundation.co.za',
     description:
       'Our philanthropic implementation partner committed to aviation and aerospace youth development—changing lives through education, specialised skills pathways, career expos, and opportunity for young people across Africa.',
     highlights: [
@@ -282,9 +278,7 @@ export const EXTERNAL_PORTALS: ExternalPortal[] = [
   },
   {
     id: 'magazine',
-    index: '03',
     title: 'The Future of Aviation in Africa',
-    subtitle: 'futureofaviationafrica.com · Issue 001',
     description:
       'Co-published by Aviation Indaba, Flying Jurist, and the CSIR—delivering accessible, research-informed perspectives on aviation sandboxes, advanced air mobility, sustainable aviation fuel, and wind tunnel testing.',
     highlights: [
